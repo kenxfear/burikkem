@@ -1,0 +1,37 @@
+# BurikCam (Node.js)
+
+Kamera & perekam video **burik** (low-res + efek VHS/noise/dither) berbasis HTML5 Canvas + MediaRecorder, disajikan oleh server Node.js (Express).
+
+## Cara jalanin
+```bash
+# 1) Ekstrak lalu masuk folder
+cd burikcam-node
+
+# 2) Install dependencies
+npm install
+
+# 3) Jalanin server
+npm start
+# -> buka http://localhost:5000
+```
+
+> `getUserMedia` butuh **HTTPS** atau **localhost**, jadi akses via `http://localhost:5000` aman.
+
+## Fitur
+- Foto & video burik (480p/240p/120p/72p)
+- Efek: VHS scanlines, noise, dither, color shift, contrast
+- Pilihan kamera (daftar dari `enumerateDevices`), tombol flip
+- Rekam dari **canvas efek** + audio mic, hasil `.webm`
+- UI responsif, tombol besar, onboarding “Mulai Cepat”
+
+## Struktur
+```
+burikcam-node/
+  public/
+    index.html
+    styles.css
+    main.js
+  server.js
+  package.json
+  README.md
+```

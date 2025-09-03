@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BurikCam — Kamera Burik Sadis</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%93%B8%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#0b0f14">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">📼</span>
+        <div>
+          <h1>BurikCam</h1>
+          <p class="sub">Kamera & perekam video burik — 480p/240p/120p/72p + noise, scanlines, dither</p>
+        </div>
+      </div>
+      <nav class="actions">
+        <button id="quickStart" class="btn primary">Mulai Cepat</button>
+        <a class="btn ghost" href="https://github.com/" target="_blank" rel="noreferrer">Docs</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <div class="controls-row">
+          <div class="controls">
+            <div class="field">
+              <label>Mode</label>
+              <select id="mode">
+                <option value="photo">Foto</option>
+                <option value="video">Video</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Resolusi</label>
+              <select id="res">
+                <option value="640x480">480p (640×480)</option>
+                <option value="320x240">240p (320×240)</option>
+                <option value="160x120" selected>120p (160×120)</option>
+                <option value="96x72">72p (96×72)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Kamera</label>
+              <select id="cameraSelect">
+                <option value="">(pilih otomatis)</option>
+              </select>
+            </div>
+            <div class="toggles">
+              <label class="pill"><input type="checkbox" id="vhs" checked /> VHS-ish</label>
+              <label class="pill"><input type="checkbox" id="noise" checked /> Noise</label>
+              <label class="pill"><input type="checkbox" id="dither" /> Dither</label>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="perm" class="btn primary">Izin Kamera & Mic</button>
+            <button id="switchCam" class="btn">↺ Ganti Kamera</button>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <video id="preview" playsinline autoplay muted></video>
+          <canvas id="stage" class="hidden"></canvas>
+          <div id="onboard" class="onboard">
+            <h3>Siap jadi burik?</h3>
+            <ol>
+              <li>Klik <b>Izin Kamera & Mic</b></li>
+              <li>Pilih resolusi & efek</li>
+              <li><b>Foto</b> atau <b>Rekam</b> • Download</li>
+            </ol>
+            <button id="onboardPerm" class="btn primary">Gas! Izin dulu</button>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <div class="left">
+            <button id="startRec" class="btn good hidden">▶︎ Mulai Rekam</button>
+            <button id="stopRec" class="btn danger hidden">■ Stop</button>
+            <button id="snap" class="btn primary hidden">📸 Jepret Foto</button>
+          </div>
+          <div class="right">
+            <button id="download" class="btn warn hidden">⬇︎ Download</button>
+            <a id="dlLink" class="hidden"></a>
+          </div>
+        </div>
+
+        <div id="status" class="status"></div>
+      </section>
+
+      <aside class="panel side">
+        <h3>Pengaturan Burik</h3>
+        <div class="slider">
+          <label>Noise</label>
+          <input type="range" id="noiseLvl" min="0" max="80" value="40" />
+        </div>
+        <div class="slider">
+          <label>Kontras</label>
+          <input type="range" id="contrast" min="-50" max="50" value="10" />
+        </div>
+        <div class="slider">
+          <label>Color shift</label>
+          <input type="range" id="shift" min="0" max="4" value="1" />
+        </div>
+        <div class="slider">
+          <label>Frame rate</label>
+          <input type="range" id="fps" min="10" max="60" value="30" />
+        </div>
+
+        <h4>Tips</h4>
+        <ul class="tips">
+          <li>Video direkam dari <b>canvas efek</b> + audio mic.</li>
+          <li>Output: <code>.webm</code> (Chrome/Firefox/Edge/Android, Safari baru juga ok).</li>
+          <li>Ganti kamera/resolusi? klik ulang <b>Izin</b> biar apply constraints.</li>
+          <li>Di iOS: gunakan Safari 16+ atau Chrome 114+.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer">© BurikCam — HTML5 + Canvas + MediaRecorder • Dibuat untuk <b>localhost:5000</b></footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

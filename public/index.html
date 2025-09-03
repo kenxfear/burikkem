@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BurikCam — Burik Sadis (Redesain)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0b0f14">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">📼</span>
+        <div>
+          <h1>BurikCam</h1>
+          <p class="sub">Burik Sadis — ringan buat HP, UI friendly, effects presets</p>
+        </div>
+      </div>
+      <nav class="top-actions">
+        <button id="presetsBtn" class="btn ghost">Presets</button>
+        <button id="settingsBtn" class="btn">Settings ⚙️</button>
+        <button id="quickStart" class="btn primary">Mulai Cepat</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="panel camera-panel">
+        <div class="viewer">
+          <div class="media-wrap">
+            <video id="preview" playsinline autoplay muted></video>
+            <canvas id="stage" class="hidden" aria-hidden="true"></canvas>
+            <div id="overlay" class="overlay onboard">
+              <h3>Siap jadi burik?</h3>
+              <p>Klik <strong>Izin Kamera & Mic</strong> lalu pilih mode.</p>
+              <div class="cta-inline">
+                <button id="onboardPerm" class="btn primary">Gas! Izin</button>
+                <button id="helpBtn" class="btn ghost">Cara pakai</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="row">
+            <select id="mode" class="select">
+              <option value="photo">Foto</option>
+              <option value="video">Video</option>
+            </select>
+
+            <select id="res" class="select">
+              <option value="640x480">480p — 640×480</option>
+              <option value="320x240">240p — 320×240</option>
+              <option value="160x120" selected>120p — 160×120</option>
+              <option value="96x72">72p — 96×72</option>
+            </select>
+
+            <select id="cameraSelect" class="select"></select>
+
+            <div class="toggle-row">
+              <label class="pill"><input type="checkbox" id="vhs" checked /> VHS</label>
+              <label class="pill"><input type="checkbox" id="noise" checked /> Noise</label>
+              <label class="pill"><input type="checkbox" id="dither" /> Dither</label>
+            </div>
+          </div>
+
+          <div class="row actions-row">
+            <button id="perm" class="btn primary">Izin Kamera & Mic</button>
+            <button id="switchCam" class="btn">↺ Ganti</button>
+            <button id="snap" class="btn primary hidden">📸 Jepret</button>
+            <button id="startRec" class="btn good hidden">▶︎ Rekam</button>
+            <button id="stopRec" class="btn danger hidden">■ Stop</button>
+            <button id="download" class="btn warn hidden">⬇︎ Download</button>
+            <a id="dlLink" class="hidden" download></a>
+          </div>
+
+          <div id="status" class="status">Idle — pilih mode & klik Izin</div>
+        </div>
+      </section>
+
+      <aside class="panel side-panel">
+        <h3>Pengaturan Cepat</h3>
+        <div class="form-row">
+          <label>Noise</label>
+          <input type="range" id="noiseLvl" min="0" max="80" value="40" />
+        </div>
+        <div class="form-row">
+          <label>Kontras</label>
+          <input type="range" id="contrast" min="-50" max="50" value="10" />
+        </div>
+        <div class="form-row">
+          <label>Color shift</label>
+          <input type="range" id="shift" min="0" max="6" value="1" />
+        </div>
+        <div class="form-row">
+          <label>Frame rate</label>
+          <input type="range" id="fps" min="8" max="60" value="30" />
+        </div>
+
+        <div class="form-row">
+          <label>Blur style</label>
+          <select id="blurStyle" class="select">
+            <option value="none">None</option>
+            <option value="soft">Soft (ga garis)</option>
+            <option value="semut" selected>Semut (grainy blur)</option>
+          </select>
+        </div>
+        <div class="form-row small">
+          <label>Blur intensity</label>
+          <input type="range" id="blurInt" min="0" max="20" value="6" />
+        </div>
+
+        <h4>Mode & Preset</h4>
+        <div class="preset-row">
+          <button class="btn small" data-preset="vhs">VHS Classic</button>
+          <button class="btn small" data-preset="film">Film Grain</button>
+          <button class="btn small" data-preset="soft">Soft Camera</button>
+          <button class="btn small" data-preset="extreme">EXTREME</button>
+        </div>
+
+        <h4>Advanced</h4>
+        <div class="form-row">
+          <label><input type="checkbox" id="perfMode" /> Performance mode (lower CPU)</label>
+        </div>
+        <div class="form-row">
+          <button id="saveSettings" class="btn">Simpan Pengaturan</button>
+          <button id="resetSettings" class="btn ghost">Reset</button>
+        </div>
+
+        <div class="tips">
+          <strong>Tips:</strong> Pakai <em>Performance mode</em> untuk HP lawas. Preset menyimpan nilai efek cepat.
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">© BurikCam — Redesain penuh • localhost:5000</footer>
+
+    <!-- Settings modal (for progressive reveal on small screens) -->
+    <div id="settingsModal" class="modal hidden" role="dialog" aria-hidden="true">
+      <div class="modal-card">
+        <header class="modal-head">
+          <h3>Settings</h3>
+          <button id="closeSettings" class="btn ghost">✕</button>
+        </header>
+        <div class="modal-body">
+          <label>Blur style</label>
+          <select id="modalBlurStyle" class="select">
+            <option value="none">None</option>
+            <option value="soft">Soft</option>
+            <option value="semut">Semut</option>
+          </select>
+          <label>Blur intensity</label>
+          <input type="range" id="modalBlurInt" min="0" max="20" value="6" />
+          <label>Performance mode</label>
+          <input type="checkbox" id="modalPerfMode" />
+          <div style="margin-top:12px">
+            <button id="modalSave" class="btn primary">Apply</button>
+            <button id="modalClose" class="btn ghost">Batal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
